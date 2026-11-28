@@ -121,6 +121,10 @@ Explain the risk of `auto` in one line: agent commands run unasked inside the
 session's checkout and with the user's rights on a host install.
 Then: "Want AFK mode available? You say 'afk' when you leave and I take fewer
 questions to you." On yes, run **pilot-afk** "Setup". On no, AFK stays off.
+Then: "Want a backlog? I keep one list of ideas across your projects, note
+new ones right away, and suggest work to run overnight." On yes, save
+`backlog: on` and create the file as **pilot-backlog** "Where it lives" says;
+its evening and morning routines are offered in pilot-getting-started step 4.
 
 ## 10. pstack (optional)
 Ask once: "pstack (Lauren Tan's poteto principles) gives sessions a stricter

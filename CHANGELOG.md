@@ -3,6 +3,14 @@
 All notable changes to this template. Versions follow semver. The bot's
 pilot-template-update skill reads this file to tell you what is new.
 
+## 0.6.0 - 2026-11-28
+
+- New skill pilot-backlog: one shared list of ideas and next work. Two new
+  routines, evening suggestions and morning report, both created paused.
+- Onboarding asks whether to keep a backlog.
+- Server install checks that the token has operator write rights with
+  `loom-cli whoami`.
+
 ## 0.5.0 - 2026-11-28
 
 - Rename every template skill to a `pilot-*` prefix so the names stay unique

@@ -38,6 +38,8 @@ policy, merge policy, autonomy). If a setting is missing, ask once
    Reuse the same `--request-id` if you must retry, so a retry never starts a
    second run. If a start times out, check `loom-cli ls` before retrying.
 6. Reply with one line: session name, short id, model, and what happens next.
+7. If the task came from the backlog, mark its item started with the session id
+   (**pilot-backlog**). When it finishes, mark it done with the PR link or report.
 
 ## 2. Status
 "status": `loom-cli ls --workspace <ws>`, then `status --session <id> --tree`
