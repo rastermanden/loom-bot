@@ -11,7 +11,7 @@ let sessions run overnight, and review results in the morning.
 ## Where it lives
 One shared backlog across all projects: `backlog.md` in the bot's own store
 (`/cursor/stores/<bot store>/backlog.md`), not on the Loom server. Save its path
-to memory as `backlog: <path>` the first time. Layout:
+to memory as `backlog file: <path>` the first time. Layout:
 - One section per project, named as in memory `projects`.
 - A **New projects** section; ideas for projects that don't exist yet are tagged
   `[new: <name>]`.
