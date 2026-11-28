@@ -60,12 +60,12 @@ restarts a server or approves out-of-scope calls without your explicit pick.
   (HTTPS, your tailnet only, never Funnel) as a fallback when that computer
   is offline. The bot cannot reach a private LAN address from the cloud; it
   uses your connected computer, or that private HTTPS URL. See
-  loom-mcp-install.
+  pilot-mcp-install.
 
 ## Install
 
 Follow [Quick start](#quick-start). Optionally add the routines in
-`routines/` as **paused** routines (getting-started can create them).
+`routines/` as **paused** routines (pilot-getting-started can create them).
 
 ## Update
 
@@ -86,16 +86,16 @@ replace them, it says so and you re-import the new version manually.
 ```
 VERSION, CHANGELOG.md, LICENSE, README.md
 bot/profile.md              name, description, memory keys
-skills/getting-started      first conversation
-skills/loom-onboarding      setup questions
-skills/loom-providers-setup Copilot login and provider API keys
-skills/loom-server-install  install and start loom-server and loom-cli
-skills/loom-mcp-install     loopback loom-mcp, optional Tailscale fallback
-skills/loom-sessions        start, watch, approve, status, archive
-skills/loom-rules           shared rules every skill follows
-skills/loom-cli-reference   loom-cli verbs and flags (versioned)
-skills/afk                  opt-in away mode
-skills/template-update      weekly version check
+skills/pilot-getting-started first conversation
+skills/pilot-onboarding      setup questions
+skills/pilot-providers-setup Copilot login and provider API keys
+skills/pilot-server-install  install and start loom-server and loom-cli
+skills/pilot-mcp-install     loopback loom-mcp, optional Tailscale fallback
+skills/pilot-sessions        start, watch, approve, status, archive
+skills/pilot-rules           shared rules every skill follows
+skills/pilot-cli-reference   loom-cli verbs and flags (versioned)
+skills/pilot-afk             opt-in away mode
+skills/pilot-template-update weekly version check
 routines/                   optional routine prompts (paused)
 ```
 

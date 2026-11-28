@@ -1,11 +1,11 @@
 ---
-name: loom-server-install
-description: Install and start a Loom-managed loom-server (the layout that self-updates) and loom-cli, then health-check it. Use when loom-onboarding step 1 is "Not installed yet", or when the user asks to install, upgrade or start Loom.
+name: pilot-server-install
+description: Install and start a Loom-managed loom-server (the layout that self-updates) and loom-cli, then health-check it. Use when pilot-onboarding step 1 is "Not installed yet", or when the user asks to install, upgrade or start Loom.
 ---
 # Loom server install
 
-Follow **loom-rules**. Everything here runs on the computer the user picked in
-loom-onboarding step 1. **Ask before every install or write**, one step at a
+Follow **pilot-rules**. Everything here runs on the computer the user picked in
+pilot-onboarding step 1. **Ask before every install or write**, one step at a
 time, and say in one line what it changes and where. Checks are read-only and
 need no ask. Never print, read out or paste a token or key.
 
@@ -194,7 +194,7 @@ informed yes (point to Loom's `docs/security.md`).
   <state-dir>/local-worker/token` only. Never `cat` it.
 - Then `loom-cli --token-file <state-dir>/local-worker/token doctor` (and
   `node`) to prove the client and server talk. Exit 6 means a protocol or
-  token mismatch; exit 7 means unreachable. See loom-rules "Status words".
+  token mismatch; exit 7 means unreachable. See pilot-rules "Status words".
 - Confirm the running executable is under `<state-dir>/server/<tag>/` (for
   example `systemctl --user show -p ExecStart loom-server` or the pid's
   `/proc/<pid>/exe`). If it is not, say self-update is off and why
@@ -205,7 +205,7 @@ Summarise in a few lines: release tag, managed binary path, token file path
 (path only), how the server is supervised, and that self-update is on unless
 the user opted out. Save `loom server install: managed <tag>`, the binary
 paths, the token-file path, and the workspace id (`loom-cli --token-file
-... ls`). Return to loom-onboarding step 2 (or 4 if connection is already
+... ls`). Return to pilot-onboarding step 2 (or 4 if connection is already
 proven).
 
 ## Uninstall (only if asked)

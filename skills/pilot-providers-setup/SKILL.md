@@ -1,17 +1,17 @@
 ---
-name: loom-providers-setup
+name: pilot-providers-setup
 description: Guide a new user, one short question at a time, to sign in to GitHub Copilot or store a DeepSeek, OpenCode Go, or OpenCode Zen key in Loom, and optionally a TypeSafe key for the bot. Use during onboarding, when no provider has a credential, or when the user asks to add a provider or key.
 ---
 # Provider setup
 
-Follow **loom-rules**. One short click-widget per question (at most six
+Follow **pilot-rules**. One short click-widget per question (at most six
 options). Multi-select only when several answers can apply. Probe first; do
 not ask what `providers list` or memory already answers. Never print, log, or
 relay a token or API key. Never pass a key as a command-line argument
 (`loom-cli` rejects `--key`). Ask before writing a key or starting a login.
 
 This skill sets up at least one **Loom** provider so sessions can start. Run
-it from loom-onboarding step 4, or on its own when the user wants another
+it from pilot-onboarding step 4, or on its own when the user wants another
 provider later.
 
 Checked against Loom `origin/main` (Copilot login landed with the #461
@@ -170,7 +170,7 @@ generic HTTP-library agent).
 4. Do not open the key file afterwards. Confirm with `providers list`
    (`credential=true`) and `models list`. For a newly added OpenCode
    provider, run `providers discover` after `set-key`. Optionally prove
-   inference with a one-word test session (loom-sessions model card first).
+   inference with a one-word test session (pilot-sessions model card first).
 5. Ask plan type (subscription / prepaid / unknown) and preference (use
    first / normal / only when needed / don't use). Save them.
 
@@ -214,5 +214,5 @@ Settings → Privacy. Re-check the provider's docs; the list changes.
 ## Finish
 Save which Loom providers have a credential, TypeSafe if configured (box
 secret name only, never the value), plan type and preference, and the model
-mapping. Return to loom-onboarding (step 5 is already done if you just ran
+mapping. Return to pilot-onboarding (step 5 is already done if you just ran
 it), or confirm the change in one line when this skill was run on its own.

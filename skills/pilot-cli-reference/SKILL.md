@@ -1,5 +1,5 @@
 ---
-name: loom-cli-reference
+name: pilot-cli-reference
 description: loom-cli verbs and flags used by Loom Pilot, with exit codes. Read before composing a loom-cli command. Checked against a specific loom-cli version; verify with `loom-cli --help` when in doubt.
 ---
 # loom-cli reference
@@ -104,5 +104,5 @@ status `configured`), 1 internal or Copilot login `failed`, 2 usage, 3 blocked
 (including a missing `configure_providers` capability), 4 timeout (`wait`,
 `events --follow`, `providers login` still pending, or `providers
 login-status` observing `pending`), 5 not found or gone, 6 protocol or auth
-mismatch, 7 transport unreachable. Plain-words meanings: loom-rules
+mismatch, 7 transport unreachable. Plain-words meanings: pilot-rules
 "Status words".

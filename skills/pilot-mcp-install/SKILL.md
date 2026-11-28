@@ -1,10 +1,10 @@
 ---
-name: loom-mcp-install
+name: pilot-mcp-install
 description: Install loopback loom-mcp on the user's computer, optionally share it on the tailnet with Tailscale Serve (HTTPS, never Funnel), and use it as a fallback when that computer is offline. Use when onboarding needs MCP, a LAN or Tailscale path, or the user asks to set up Loom MCP.
 ---
 # Install loom-mcp (this computer, then Tailscale fallback)
 
-Follow **loom-rules**. Inspect first. Ask before every install, unit change, or
+Follow **pilot-rules**. Inspect first. Ask before every install, unit change, or
 Tailscale Serve change (one short Go-ahead widget is enough when the plan is
 clear). Never print tokens. Never enable Tailscale Funnel.
 
@@ -181,7 +181,7 @@ These two Copilot tools exist on loom-mcp builds from Loom main after the
 #461 commits. They return only the public device-login URL, user code, and
 status (never a token), and they need `--allow-mutating-tools`. Older or
 `--read-only` builds will not list them; use `loom-cli` on the computer
-instead (see loom-providers-setup).
+instead (see pilot-providers-setup).
 
 Destructive verbs are not exposed: `session delete`, `retention set`,
 `providers set-key`, `providers remove`.
