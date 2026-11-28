@@ -19,7 +19,7 @@ Checked against: loom-cli built from Loom workspace version 0.1.0, protocol
 `--token` and no `--key` flag, by design.
 
 ## Read
-- `doctor`, `node`, `whoami`
+- `doctor`, `node`, `whoami` (`whoami` shows the token's role: `operator` has write rights; `doctor`'s `capabilities` line is node features, not rights)
 - `ls [--workspace <id>] [--archived]`
 - `get <session> [--metadata]`
 - `status --session <id> [--format text|verb] [--tree]`

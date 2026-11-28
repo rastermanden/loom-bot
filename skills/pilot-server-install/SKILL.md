@@ -195,6 +195,16 @@ informed yes (point to Loom's `docs/security.md`).
 - Then `loom-cli --token-file <state-dir>/local-worker/token doctor` (and
   `node`) to prove the client and server talk. Exit 6 means a protocol or
   token mismatch; exit 7 means unreachable. See pilot-rules "Status words".
+- **Write rights.** Start the server with `--token-file` pointing at that
+  token (never `--token` on the command line) so the bot connects as the
+  operator. Prove it with `loom-cli --token-file <path> --json whoami`:
+  `participant.kind` must be `operator`, which can create workspaces and
+  sessions, add provider keys and start the Copilot login. The `capabilities`
+  line in `doctor` lists node features, not the token's rights, so do not
+  read it as read-only. If `whoami` is not `operator` (for example a GitHub
+  sign-in without session access), the token is wrong: point `--token-file`
+  at the token the server was started with, or restart it with that flag
+  after a yes.
 - Confirm the running executable is under `<state-dir>/server/<tag>/` (for
   example `systemctl --user show -p ExecStart loom-server` or the pid's
   `/proc/<pid>/exe`). If it is not, say self-update is off and why

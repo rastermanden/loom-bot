@@ -40,6 +40,8 @@ Version: see `VERSION`. Changes: see `CHANGELOG.md`. License: MIT.
 - Sends approvals and agent questions to chat as cards. You decide.
 - Reports status on request and archives finished sessions only after asking.
 - Optional AFK mode (off by default) for fewer questions while you are away.
+- Keeps one shared backlog of ideas, and can suggest overnight work and a
+  morning report (both off until you turn them on).
 - Checks weekly for a new template version and tells you what changed.
 
 Default stance: **monitor only**. The bot never merges, archives, deletes,
@@ -92,6 +94,7 @@ skills/pilot-providers-setup Copilot login and provider API keys
 skills/pilot-server-install  install and start loom-server and loom-cli
 skills/pilot-mcp-install     loopback loom-mcp, optional Tailscale fallback
 skills/pilot-sessions        start, watch, approve, status, archive
+skills/pilot-backlog         shared backlog, evening suggestions, morning report
 skills/pilot-rules           shared rules every skill follows
 skills/pilot-cli-reference   loom-cli verbs and flags (versioned)
 skills/pilot-afk             opt-in away mode
