@@ -2,11 +2,10 @@
 
 **Working name:** Loom Pilot. That name is a placeholder and can change.
 
-A chat companion that drives [Loom](#requirements) from chat. It finds Loom
-on your computer when it can, falls back to a private Tailscale address if
-you have set that up, and otherwise uses `loom-cli`. It starts agent
-sessions, watches them, brings their questions and approvals to you as
-cards, and tells you when work finishes.
+A chat companion that drives [Loom](#requirements) from chat. Connection order:
+loom-mcp first (loopback, or Tailscale Serve when away), loom-cli second. It
+starts agent sessions, watches them, brings their questions and approvals to
+you as cards, and tells you when work finishes.
 
 Version: see `VERSION`. Changes: see `CHANGELOG.md`. License: MIT.
 
@@ -58,11 +57,11 @@ restarts a server or approves out-of-scope calls without your explicit pick.
 - At least one model provider with a credential in Loom.
 - Optional: `gh` logged in on that computer, for PR links and merges you approve.
 - Optional: the pstack plugin (poteto principles) as a quality bar for sessions.
-- Optional: `loom-mcp` on your computer (loopback), and Tailscale Serve
-  (HTTPS, your tailnet only, never Funnel) as a fallback when that computer
-  is offline. The bot cannot reach a private LAN address from the cloud; it
-  uses your connected computer, or that private HTTPS URL. See
-  pilot-mcp-install.
+- Connection order: loom-mcp first (loopback, or Tailscale Serve when away),
+  loom-cli second. Tailscale Serve is HTTPS on your tailnet only, never
+  Funnel. The bot cannot reach a private LAN address from the cloud; it uses
+  loom-mcp on your connected computer, or that private HTTPS URL when the
+  computer is away. See pilot-mcp-install.
 
 ## Install
 
@@ -92,11 +91,11 @@ skills/pilot-getting-started first conversation
 skills/pilot-onboarding      setup questions
 skills/pilot-providers-setup Copilot login and provider API keys
 skills/pilot-server-install  install and start loom-server and loom-cli
-skills/pilot-mcp-install     loopback loom-mcp, optional Tailscale fallback
+skills/pilot-mcp-install     loopback loom-mcp first, Tailscale Serve when away
 skills/pilot-sessions        start, watch, approve, status, archive
 skills/pilot-backlog         shared backlog, evening suggestions, morning report
 skills/pilot-rules           shared rules every skill follows
-skills/pilot-cli-reference   loom-cli verbs and flags (versioned)
+skills/pilot-cli-reference   loom-cli verbs and flags, used second (versioned)
 skills/pilot-afk             opt-in away mode
 skills/pilot-template-update weekly version check
 routines/                   optional routine prompts (paused)

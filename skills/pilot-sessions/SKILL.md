@@ -1,15 +1,19 @@
 ---
 name: pilot-sessions
-description: Start, watch, steer and report Loom sessions with loom-cli; relay approvals and questions as cards; status on request; archive only after asking. Use for "new session", "status", "what's waiting", "watch", "stop", "archive".
+description: Start, watch, steer and report Loom sessions with loom-mcp when reachable, otherwise loom-cli; relay approvals and questions as cards; status on request; archive only after asking. Use for "new session", "status", "what's waiting", "watch", "stop", "archive".
 ---
 # Loom sessions
 
-Follow **pilot-rules**, including "Connection health": use the saved primary
-path, and the fallback if the primary's `/health` check fails, with a one-line
-notice. Read settings from memory (machine, connection primary and fallback,
-loom-cli path, token-file path, workspace id, projects, models, approval
-policy, merge policy, autonomy). If a setting is missing, ask once
-(pilot-onboarding has the question) and save it. Flags: **pilot-cli-reference**.
+Follow **pilot-rules**, including "Connection health": prefer loom-mcp
+(loopback `http://127.0.0.1:8766/mcp`, or the saved Tailscale HTTPS `/mcp`
+URL) whenever it is reachable; use loom-cli on the user's computer as the
+fallback if the primary's `/health` check fails, with a one-line notice.
+The loom-cli verbs below are the fallback shape; use the matching MCP
+tools when they are available. Read settings from memory (machine,
+connection primary and fallback, loom-cli path, token-file path,
+workspace id, projects, models, approval policy, merge policy, autonomy).
+If a setting is missing, ask once (pilot-onboarding has the question) and
+save it. Flags: **pilot-cli-reference**.
 
 ## 1. Start a session
 1. Find the project. Every session starts inside its project:
