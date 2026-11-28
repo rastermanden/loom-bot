@@ -29,3 +29,4 @@ chat."
    - watch <session>
    - afk / back (only if AFK was switched on in onboarding)
    - add to backlog: <idea> / what should I work on (only if the backlog is on)
+   - review PR <link>

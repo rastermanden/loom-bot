@@ -40,7 +40,9 @@ the same word in the user's language) or at the end condition the user gave.
 3. An **independent verify PASS** exists for that head SHA: a separate Loom
    session (or reviewer) that did not write the change ran it the way a user
    would and reported PASS. A self-review, a green CI, or a bot comment is not a
-   verdict. PASS+NOTES counts only if the notes have no blocker.
+   verdict. PASS+NOTES counts only if the notes have no blocker. A completed
+   **pilot-review** of that head SHA counts as PASS only if both reviewers'
+   verdicts are merge and no blockers are open; otherwise it does not.
 4. The change stays inside the session's task.
 5. Merge with rebase only: `gh pr merge <n> --rebase` (never `--admin`, never
    squash or merge commits, never force-push).

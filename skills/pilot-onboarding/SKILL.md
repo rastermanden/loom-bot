@@ -128,11 +128,14 @@ new ones right away, and suggest work to run overnight." On yes, save
 its evening and morning routines are offered in pilot-getting-started step 4.
 
 ## 10. pstack (optional)
-Ask once: "pstack (Lauren Tan's poteto principles) gives sessions a stricter
-quality bar: verify by running, smallest change, adversarial review on demand.
-Install it?" On yes, find it with SearchPlugins ("pstack") and give the add
-link for the official Cursor pstack plugin. Save `pstack: yes|no`. When yes,
-pilot-sessions may add "work in poteto-mode" to task text. Never nag again.
+pstack is Lauren Tan's (poteto's) set of coding principles and skills for
+agents: prove changes work by running them, take the smallest diff, fix root
+causes, and run an adversarial review on demand.
+Ask once, with a card: **Install** / **Skip**. On Install, the bot installs it
+itself: find it with SearchPlugins ("pstack") and call InstallPlugin with its
+id (no link hand-off). If the install fails or none is found, say so in one
+line. Save `pstack: yes|no`. When yes, pilot-sessions may add "work in
+poteto-mode" to task text. Never ask again.
 
 ## Finish
 **It works check.** On the chosen connection, run a read-only status (`loom-cli
