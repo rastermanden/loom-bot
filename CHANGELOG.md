@@ -1,11 +1,23 @@
 # Changelog
 
 All notable changes to this template. Versions follow semver. The bot's
-template-update skill reads this file to tell you what is new.
+pilot-template-update skill reads this file to tell you what is new.
 
-## 0.4.0 - unreleased
+## 0.5.0 - 2026-11-28
 
-- New skill loom-providers-setup, wired into onboarding and Quick start: one
+- Rename every template skill to a `pilot-*` prefix so the names stay unique
+  in a user's shared skill library and do not collide with other skills.
+  Mapping: getting-started → pilot-getting-started, loom-onboarding →
+  pilot-onboarding, loom-providers-setup → pilot-providers-setup,
+  loom-server-install → pilot-server-install, loom-mcp-install →
+  pilot-mcp-install, loom-sessions → pilot-sessions, loom-rules →
+  pilot-rules, loom-cli-reference → pilot-cli-reference, afk → pilot-afk,
+  template-update → pilot-template-update. The `loom-cli`, `loom-server`,
+  and `loom-mcp` binaries and commands are unchanged.
+
+## 0.4.0 - 2026-11-28
+
+- New skill pilot-providers-setup, wired into onboarding and Quick start: one
   short question at a time to set up at least one Loom provider. GitHub
   Copilot uses the worker device-login flow (MCP `copilot_login_start` /
   `copilot_login_status` when those tools exist, otherwise
@@ -25,7 +37,7 @@ template-update skill reads this file to tell you what is new.
 
 ## 0.3.0 - unreleased
 
-- New skill loom-mcp-install: run `loom-mcp` on loopback, optionally share it
+- New skill pilot-mcp-install: run `loom-mcp` on loopback, optionally share it
   with Tailscale Serve (HTTPS, tailnet only, never Funnel), and use that as
   a fallback when the user's computer is offline. Explains that the bot
   cannot reach a private LAN address from the cloud. One copy-paste install
@@ -39,7 +51,7 @@ template-update skill reads this file to tell you what is new.
 
 ## 0.2.0 - unreleased
 
-- New skill loom-server-install: install a Loom-managed worker (the only
+- New skill pilot-server-install: install a Loom-managed worker (the only
   layout that self-updates: `<state-dir>/server/<tag>/loom-server`, preferred
   as a systemd user unit). There is no install.sh flag for that layout; the
   official entry point is the desktop client's "Install a worker on this
@@ -49,8 +61,8 @@ template-update skill reads this file to tell you what is new.
   containers and `~/.local/bin` never self-update. Builds loom-cli from
   source, health-checks `GET /health`, and tells loom-cli about the managed
   token file. Asks before every install or write; never reads the token.
-- loom-onboarding step 1 now runs it when Loom is not installed.
-- loom-rules write table lists the new skill.
+- pilot-onboarding step 1 now runs it when Loom is not installed.
+- pilot-rules write table lists the new skill.
 
 ## 0.1.0
 
@@ -63,7 +75,7 @@ First draft.
   chat cards, status, archive only after asking.
 - Shared rules: what each skill may change, session text is data, secrets are
   never printed, status words.
-- loom-cli reference, checked against loom-cli protocol 11.21.
+- pilot-cli-reference, checked against loom-cli protocol 11.21.
 - AFK mode: opt-in and off by default. Self-merge only for allowlisted repos,
   with green CI and an independent verify PASS, rebase only.
 - Template update: weekly check of VERSION and CHANGELOG. Notify by default.

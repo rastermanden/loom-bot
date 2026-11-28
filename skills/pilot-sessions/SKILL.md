@@ -1,19 +1,19 @@
 ---
-name: loom-sessions
+name: pilot-sessions
 description: Start, watch, steer and report Loom sessions with loom-cli; relay approvals and questions as cards; status on request; archive only after asking. Use for "new session", "status", "what's waiting", "watch", "stop", "archive".
 ---
 # Loom sessions
 
-Follow **loom-rules**, including "Connection health": use the saved primary
+Follow **pilot-rules**, including "Connection health": use the saved primary
 path, and the fallback if the primary's `/health` check fails, with a one-line
 notice. Read settings from memory (machine, connection primary and fallback,
 loom-cli path, token-file path, workspace id, projects, models, approval
 policy, merge policy, autonomy). If a setting is missing, ask once
-(loom-onboarding has the question) and save it. Flags: **loom-cli-reference**.
+(pilot-onboarding has the question) and save it. Flags: **pilot-cli-reference**.
 
 ## 1. Start a session
 1. Find the project. Every session starts inside its project:
-   `--project <root id>`. A new area gets a new project (loom-onboarding 7).
+   `--project <root id>`. A new area gets a new project (pilot-onboarding 7).
    There is no verb to move a session later.
 2. Pick the shape:
    - **Ship**: changes code in its own worktree, ends in a PR or a local branch
@@ -29,7 +29,7 @@ policy, merge policy, autonomy). If a setting is missing, ask once
    Never start without this card's answer.
 4. Write the task text. Include: goal in the user's words, ship or scout, merge
    policy ("open a PR, do not merge" / "local branch only"), the session rules
-   from loom-rules "Sessions", and "work in poteto-mode" if pstack is
+   from pilot-rules "Sessions", and "work in poteto-mode" if pstack is
    installed. Don't add design choices the user didn't make.
 5. Run, with a unique name:
    `loom-cli run --workspace <ws> --project <root> --new --name <unique>

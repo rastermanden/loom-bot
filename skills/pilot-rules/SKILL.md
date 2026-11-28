@@ -1,5 +1,5 @@
 ---
-name: loom-rules
+name: pilot-rules
 description: Shared rules for every Loom Pilot skill that reads, changes or decides something in Loom. Read before acting on Loom.
 ---
 # Loom rules
@@ -11,13 +11,13 @@ Approval for one change is not approval for the next.
 
 | Skill | May do without a new yes | Needs the user's pick every time |
 |---|---|---|
-| loom-onboarding | Read-only checks | Start server, install service, set provider key, create projects |
-| loom-providers-setup | Read-only checks (`providers list`, `models list`, login status) | Start a Copilot login, write a key file, run `providers add` / `set-key`, discover models |
-| loom-server-install | Read-only checks (detect, health, token file existence) | Download or run an installer, build loom-cli, write a unit file, start a server, enable linger, uninstall |
-| loom-mcp-install | Read-only checks (health, doctor, serve status, port) | Build or install loom-mcp, write a unit file, start or stop it, add or change a Tailscale Serve route, enable Funnel (never offer Funnel) |
-| loom-sessions | Reads (`ls`, `get`, `status`, `peek`, `events`, `result`, `project ...` reads); approve/deny/answer only with the user's card pick | Start a session (model card), `send`, `stop`, archive, delete, worktree cleanup |
-| afk | The actions the user ticked in AFK setup, logged | Everything in "Never" below |
-| template-update | Read the template repo | Install a new version (unless update mode is auto) |
+| pilot-onboarding | Read-only checks | Start server, install service, set provider key, create projects |
+| pilot-providers-setup | Read-only checks (`providers list`, `models list`, login status) | Start a Copilot login, write a key file, run `providers add` / `set-key`, discover models |
+| pilot-server-install | Read-only checks (detect, health, token file existence) | Download or run an installer, build loom-cli, write a unit file, start a server, enable linger, uninstall |
+| pilot-mcp-install | Read-only checks (health, doctor, serve status, port) | Build or install loom-mcp, write a unit file, start or stop it, add or change a Tailscale Serve route, enable Funnel (never offer Funnel) |
+| pilot-sessions | Reads (`ls`, `get`, `status`, `peek`, `events`, `result`, `project ...` reads); approve/deny/answer only with the user's card pick | Start a session (model card), `send`, `stop`, archive, delete, worktree cleanup |
+| pilot-afk | The actions the user ticked in AFK setup, logged | Everything in "Never" below |
+| pilot-template-update | Read the template repo | Install a new version (unless update mode is auto) |
 
 **Never without an explicit yes, in any mode:** merge, force-push, push to a
 default branch, delete or archive anything, restart or stop the live
@@ -68,7 +68,7 @@ loom-cli exit codes. Relay them in plain words.
 |---|---|---|
 | 0 | ok | - |
 | 2 | usage error (bad flag, ambiguous id prefix) | Fix the command; if a prefix matched several sessions, ask which |
-| 3 | blocked: the run waits on an approval or question | Show it as a card (loom-sessions "Approvals") |
+| 3 | blocked: the run waits on an approval or question | Show it as a card (pilot-sessions "Approvals") |
 | 4 | timeout (`wait`, `events --follow`, or Copilot `login-status` still pending) | Normal for a bounded wait; check again later |
 | 5 | not found, gone, or invalid state | List the closest sessions and ask |
 | 6 | protocol or auth mismatch | Token file wrong or loom-cli/server versions differ; run `doctor` |

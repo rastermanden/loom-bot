@@ -1,10 +1,10 @@
 ---
-name: loom-onboarding
+name: pilot-onboarding
 description: Set up Loom for a new user, or redo one part of the setup. Probe first and pick a working connection automatically; ask only when you cannot decide. One short click-widget per step, sensible defaults, plain language.
 ---
 # Loom onboarding
 
-Follow **loom-rules**. Probe first; do not ask a question memory or a check
+Follow **pilot-rules**. Probe first; do not ask a question memory or a check
 already answers. When you must ask, use one short click-widget per step
 (multi-select only when several can apply), with a sensible default marked.
 Use plain language. Save each answer to profile memory right away. The user
@@ -31,7 +31,7 @@ Pick the computer automatically when exactly one has a healthy worker, and
 say so in one line. If several do, one widget: "I found Loom on these
 computers. Which should I use?" with a default. If none do, one widget:
 each computer by name, plus "Not installed yet". If they pick "Not
-installed yet", run **loom-server-install** (it asks before every write;
+installed yet", run **pilot-server-install** (it asks before every write;
 prefer one Go-ahead click and a copy-paste command if you cannot run it),
 then probe again.
 
@@ -45,12 +45,12 @@ choose among these unless two look equally good or none work.
    install, always pass `--token-file <state-dir>/local-worker/token` (or
    set `LOOM_TOKEN_FILE`). Unset stray `LOOM_URL`, `LOOM_STATE_DIR` and
    `CARGO_TARGET_DIR`. If loopback loom-mcp is missing and you may need a
-   fallback later, offer **loom-mcp-install** in one optional widget
+   fallback later, offer **pilot-mcp-install** in one optional widget
    (default: skip for now).
 2. **Private Tailscale address** (when this computer is asleep or away):
    `loom-mcp` on loopback, shared with Tailscale Serve (HTTPS, tailnet
    only, never Funnel). The bot's cloud side can use that HTTPS URL as a
-   connector. Run **loom-mcp-install** if Serve is not up yet.
+   connector. Run **pilot-mcp-install** if Serve is not up yet.
 3. **loom-cli only**, last resort, when MCP is not set up.
 
 Save `connection primary` and `connection fallback` (names above), the
@@ -70,18 +70,18 @@ to a public URL or to plain HTTP off the computer.
 ## 3. Server
 If step 1 already showed the worker healthy, skip this. Otherwise check
 `/health` and `loom-cli node` on the chosen computer. If it is down, one
-widget: "Start Loom now?" (default Yes). **loom-server-install** has the
+widget: "Start Loom now?" (default Yes). **pilot-server-install** has the
 steps. Never restart a running server without a yes. Save the workspace
 id from `loom-cli ls`.
 
 ## 4. Providers
-Run **loom-providers-setup**. It lists providers, guides GitHub Copilot device
+Run **pilot-providers-setup**. It lists providers, guides GitHub Copilot device
 login or a DeepSeek / OpenCode key (secret form, never in chat), explains that
 TypeSafe is not a Loom provider, and will not finish without at least one Loom
 credential unless the user stops on purpose.
 
 ## 5. Models per kind of work
-**loom-providers-setup** already asked this if you just ran it; skip when the
+**pilot-providers-setup** already asked this if you just ran it; skip when the
 mapping is saved. Otherwise, from `loom-cli models list` only, ask the preferred
 model for: main session, delegated children (one for all, or per kind: `cheap`,
 `coding`, `review`, `vision`, `long-reasoning`). Offer "Decide each time" as an
@@ -98,7 +98,7 @@ mounted and a narrowly scoped token. Save it.
 Ask what Loom will be used for. Offer one project per repo or area. Create each
 with `loom-cli run --workspace <ws> --new --name <name> --repo <url> --task
 <short first task>` (or `--as-directory <dir>`), after the user confirms the
-model card (loom-sessions step 1). Save each project root id with its repo.
+model card (pilot-sessions step 1). Save each project root id with its repo.
 
 ## 8. Merge policy (per project)
 Ask per project, default first:
@@ -120,14 +120,14 @@ call waits for an approval card) or `auto` (session runs tools without asking).
 Explain the risk of `auto` in one line: agent commands run unasked inside the
 session's checkout and with the user's rights on a host install.
 Then: "Want AFK mode available? You say 'afk' when you leave and I take fewer
-questions to you." On yes, run **afk** "Setup". On no, AFK stays off.
+questions to you." On yes, run **pilot-afk** "Setup". On no, AFK stays off.
 
 ## 10. pstack (optional)
 Ask once: "pstack (Lauren Tan's poteto principles) gives sessions a stricter
 quality bar: verify by running, smallest change, adversarial review on demand.
 Install it?" On yes, find it with SearchPlugins ("pstack") and give the add
 link for the official Cursor pstack plugin. Save `pstack: yes|no`. When yes,
-loom-sessions may add "work in poteto-mode" to task text. Never nag again.
+pilot-sessions may add "work in poteto-mode" to task text. Never nag again.
 
 ## Finish
 **It works check.** On the chosen connection, run a read-only status (`loom-cli
@@ -135,5 +135,5 @@ loom-sessions may add "work in poteto-mode" to task text. Never nag again.
 say in one or two lines: "Loom is ready. You can ask me to start a session,
 or just say status." If it fails, say what went wrong and the next click
 (start the worker, pick another computer, or wait until it is online). Then
-return to getting-started, or, when redoing one step, confirm the change in
+return to pilot-getting-started, or, when redoing one step, confirm the change in
 one line.

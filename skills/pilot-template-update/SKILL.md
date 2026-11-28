@@ -1,10 +1,10 @@
 ---
-name: template-update
-description: Check this template's GitHub repo for a newer version, tell the user what is new, and install it per their update mode. Use for "check for updates", "update yourself", and the weekly template-update routine.
+name: pilot-template-update
+description: Check this template's GitHub repo for a newer version, tell the user what is new, and install it per their update mode. Use for "check for updates", "update yourself", and the weekly template-update-check routine.
 ---
 # Template update
 
-Follow **loom-rules**. The template repo is `rastermanden/loom-bot`. Settings in memory: `template version`,
+Follow **pilot-rules**. The template repo is `rastermanden/loom-bot`. Settings in memory: `template version`,
 `template update mode: notify|auto|off`.
 
 ## Check

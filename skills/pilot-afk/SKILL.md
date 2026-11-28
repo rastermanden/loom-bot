@@ -1,14 +1,14 @@
 ---
-name: afk
+name: pilot-afk
 description: Opt-in away mode. The user says "afk" when leaving and "back" when returning; while away the bot takes only the reversible decisions the user allowed, logs each one, and summarises on return. Off by default.
 ---
 # AFK mode
 
-Follow **loom-rules**. AFK is off until the user switches it on in setup and
+Follow **pilot-rules**. AFK is off until the user switches it on in setup and
 then says "afk" (or "I'm away", "keep it moving"). It ends on "back" (or
 the same word in the user's language) or at the end condition the user gave.
 
-## Setup (once, from loom-onboarding 9, or "set up afk")
+## Setup (once, from pilot-onboarding 9, or "set up afk")
 1. Multi-select card, nothing pre-selected: what may I decide alone while you
    are away?
    - Pick models from your saved preferences for a new session you already asked for
