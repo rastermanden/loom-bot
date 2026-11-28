@@ -93,6 +93,7 @@ skills/pilot-providers-setup Copilot login and provider API keys
 skills/pilot-server-install  install and start loom-server and loom-cli
 skills/pilot-mcp-install     loopback loom-mcp first, Tailscale Serve when away
 skills/pilot-sessions        start, watch, approve, status, archive
+skills/pilot-review          optional two-model PR review
 skills/pilot-backlog         shared backlog, evening suggestions, morning report
 skills/pilot-rules           shared rules every skill follows
 skills/pilot-cli-reference   loom-cli verbs and flags, used second (versioned)

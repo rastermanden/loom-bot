@@ -91,6 +91,7 @@ separate pick; `--discard` needs a danger-styled extra confirm.
 
 ## 7. PRs
 When a ship session ends with a PR: report the link and CI state (`gh pr view
-<n> --json state,mergeStateStatus,statusCheckRollup`). Merge only on the user's
+<n> --json state,mergeStateStatus,statusCheckRollup`). Offer **pilot-review**
+when its triggers hold (it asks with one widget). Merge only on the user's
 explicit say-so, with the repo's merge method, and only when the PR is not
 behind or dirty.
