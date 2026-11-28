@@ -1,6 +1,6 @@
 ---
 name: pilot-onboarding
-description: Set up Loom for a new user, or redo one part of the setup. Probe first and pick a working connection automatically; ask only when you cannot decide. One short click-widget per step, sensible defaults, plain language.
+description: Set up Loom for a new user, or redo one part of the setup. Probe first and pick a working connection automatically (loom-mcp first, loom-cli second); ask only when you cannot decide. One short click-widget per step, sensible defaults, plain language.
 ---
 # Loom onboarding
 
@@ -37,21 +37,21 @@ then probe again.
 
 ## 2. Connection (auto-pick)
 Using the probe, pick the first path that works. Do not ask the user to
-choose among these unless two look equally good or none work.
+choose among these unless two look equally good or none work. Prefer the
+MCP tools whenever they are reachable.
 
-1. **This computer** (best when a connected computer can reach Loom): the
-   bot runs `loom-cli` on that computer, or talks to loopback `loom-mcp`
-   from there. Default URL `ws://127.0.0.1:8765/ws`. After a managed
+1. **loom-mcp** (primary): loopback on the user's computer,
+   `http://127.0.0.1:8766/mcp` (health at `/health`). When that computer
+   is away, the same loom-mcp via its private Tailscale Serve HTTPS
+   `/mcp` URL (tailnet only, never Funnel). The bot's cloud side can use
+   that HTTPS URL as a connector. If loopback loom-mcp is missing, offer
+   **pilot-mcp-install** in one widget (default: Yes). If they decline or
+   the install fails, fall back to loom-cli below.
+2. **loom-cli** (second choice, fallback): run `loom-cli` on the user's
+   computer. Default URL `ws://127.0.0.1:8765/ws`. After a managed
    install, always pass `--token-file <state-dir>/local-worker/token` (or
-   set `LOOM_TOKEN_FILE`). Unset stray `LOOM_URL`, `LOOM_STATE_DIR` and
-   `CARGO_TARGET_DIR`. If loopback loom-mcp is missing and you may need a
-   fallback later, offer **pilot-mcp-install** in one optional widget
-   (default: skip for now).
-2. **Private Tailscale address** (when this computer is asleep or away):
-   `loom-mcp` on loopback, shared with Tailscale Serve (HTTPS, tailnet
-   only, never Funnel). The bot's cloud side can use that HTTPS URL as a
-   connector. Run **pilot-mcp-install** if Serve is not up yet.
-3. **loom-cli only**, last resort, when MCP is not set up.
+   set `LOOM_TOKEN_FILE`). Never `--token`. Unset stray `LOOM_URL`,
+   `LOOM_STATE_DIR` and `CARGO_TARGET_DIR`.
 
 Save `connection primary` and `connection fallback` (names above), the
 computer, the token-file path, and any Tailscale MCP URL (HTTPS `/mcp`
@@ -60,10 +60,11 @@ back to.
 
 ### If the primary path fails later
 Before a Loom action, and in a session-watch routine, check the primary
-(`/health` on the worker, or on the Tailscale HTTPS URL). If it fails and
-a fallback is saved, check the fallback and use it if it is healthy. Say
-so once per switch, in one line, for example: "Your computer was offline,
-so I used the Tailscale connection." If both fail, stop and say so; offer
+(`/health` on loopback loom-mcp, or on the Tailscale HTTPS URL). If it
+fails and a fallback is saved, check the fallback (`loom-cli` on the
+computer, after `/health` on the worker) and use it if it is healthy. Say
+so once per switch, in one line, for example: "loom-mcp was unreachable,
+so I used loom-cli on your computer." If both fail, stop and say so; offer
 to start the worker or wait until the computer is online. Never fail over
 to a public URL or to plain HTTP off the computer.
 

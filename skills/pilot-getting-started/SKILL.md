@@ -18,10 +18,11 @@ chat."
    plus **None**. Create each picked one from its prompt. Create the
    template-update-check routine paused when the mode is Off. Save `routines on:
    <names>`. Never create a second copy of a routine.
-5. **Finish:** one short summary (machine, how you will connect and the
-   fallback, providers, default models, autonomy, routines on). Onboarding
-   already ran provider setup and an "it works" status/ls check; if that
-   passed, tell them they are ready. Then list things to try:
+5. **Finish:** one short summary (machine, connection: loom-mcp first and loom-cli
+   as fallback, providers, default models, autonomy,
+   routines on). Onboarding already ran provider setup and an "it works"
+   status/ls check; if that passed, tell them they are ready. Then list
+   things to try:
    - status
    - new session in <project>: <task>
    - what's waiting on me

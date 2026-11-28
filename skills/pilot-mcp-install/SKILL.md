@@ -1,8 +1,8 @@
 ---
 name: pilot-mcp-install
-description: Install loopback loom-mcp on the user's computer, optionally share it on the tailnet with Tailscale Serve (HTTPS, never Funnel), and use it as a fallback when that computer is offline. Use when onboarding needs MCP, a LAN or Tailscale path, or the user asks to set up Loom MCP.
+description: Install loopback loom-mcp on the user's computer (the primary way this bot talks to Loom), optionally share it on the tailnet with Tailscale Serve (HTTPS, never Funnel) for when that computer is away. Use when onboarding needs MCP, or the user asks to set up Loom MCP.
 ---
-# Install loom-mcp (this computer, then Tailscale fallback)
+# Install loom-mcp (primary connection; Tailscale when away)
 
 Follow **pilot-rules**. Inspect first. Ask before every install, unit change, or
 Tailscale Serve change (one short Go-ahead widget is enough when the plan is
@@ -20,13 +20,16 @@ The bot and any cloud MCP connector run off the user's network. They cannot
 open a private LAN or loopback address directly.
 
 - **This computer** (preferred): the bot uses the user's connected computer
-  and talks to Loom there (`loom-cli`, or `http://127.0.0.1:8766` from that
-  same computer). A local `loom-mcp --stdio` process is only for an MCP host
-  on that computer, not for a cloud connector.
-- **Private Tailscale address** (fallback when that computer is offline):
-  keep `loom-mcp` on loopback and share it with Tailscale Serve (HTTPS,
-  tailnet only). Then a cloud connector may use
+  and talks to loopback loom-mcp there (`http://127.0.0.1:8766/mcp`, health
+  at `/health`). Prefer the MCP tools whenever they are reachable. A local
+  `loom-mcp --stdio` process is only for an MCP host on that computer, not
+  for a cloud connector.
+- **Private Tailscale address** (when that computer is away): keep
+  `loom-mcp` on loopback and share it with Tailscale Serve (HTTPS, tailnet
+  only). Then a cloud connector may use
   `https://<host>.<tailnet>.ts.net:<port>/mcp`.
+- **loom-cli** on that computer is the second choice, if loom-mcp is not
+  reachable (`--token-file`, never `--token`).
 - **Never** add a cloud connector to a private `http://` address, bind
   `0.0.0.0`, or turn on Funnel (that would publish Loom on the public
   internet). A non-loopback bind needs TLS, or an explicit
@@ -58,7 +61,7 @@ setsid -f "$PREFIX/bin/loom-mcp" --bind 127.0.0.1:8766 \
 curl -sS -m 5 http://127.0.0.1:8766/health
 ```
 
-Optional, only if they also want a fallback when this computer is off, and
+Optional, only if they also want a path when this computer is away, and
 only after a Yes (never Funnel):
 
 ```sh
@@ -113,7 +116,7 @@ Example flags:
 --allowed-host <host>.<tailnet>.ts.net
 ```
 
-## 4. Optional: Tailscale Serve (fallback)
+## 4. Optional: Tailscale Serve (when this computer is away)
 Only if the user wants a path that still works when this computer is not
 connected to Grok Bot. Expose the loopback listener with Serve. Never Funnel.
 Add a port that does not collide (8766 if free):
@@ -155,11 +158,13 @@ Save in memory: `connection primary`, `connection fallback`, token-file path
 ## Health check and fallback
 When this connection is in use (and whenever the saved primary fails):
 
-1. If primary is "this computer", check `/health` on the worker (and on
-   loopback loom-mcp if that is how you talk) from that computer.
+1. Check `/health` on loopback loom-mcp (`http://127.0.0.1:8766/health`)
+   from the user's computer.
 2. If that fails and a Tailscale URL is saved, check
    `https://<host>:<port>/health` and use the MCP connector if it is `ok`.
-3. Tell the user once per switch. If both fail, stop and say so.
+3. If loom-mcp is unreachable, use loom-cli on the computer (after
+   `/health` on the worker at `http://127.0.0.1:8765/health`).
+4. Tell the user once per switch. If all fail, stop and say so.
 
 ## Tools (first slice)
 

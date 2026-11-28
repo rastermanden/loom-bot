@@ -1,8 +1,13 @@
 ---
 name: pilot-cli-reference
-description: loom-cli verbs and flags used by Loom Pilot, with exit codes. Read before composing a loom-cli command. Checked against a specific loom-cli version; verify with `loom-cli --help` when in doubt.
+description: loom-cli verbs and flags used by Loom Pilot as the fallback when loom-mcp is not reachable, with exit codes. Read before composing a loom-cli command. Checked against a specific loom-cli version; verify with `loom-cli --help` when in doubt.
 ---
 # loom-cli reference
+
+loom-cli is the second-choice path: prefer the matching MCP tools when
+loom-mcp is reachable (loopback or the saved Tailscale HTTPS `/mcp` URL).
+Use this file when composing a loom-cli command, always with
+`--token-file` (never `--token`).
 
 Checked against: loom-cli built from Loom workspace version 0.1.0, protocol
 11.21 (`loom-cli doctor`), help text of late November 2026. loom-cli has no

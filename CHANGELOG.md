@@ -10,6 +10,7 @@ pilot-template-update skill reads this file to tell you what is new.
 - Onboarding asks whether to keep a backlog.
 - Server install checks that the token has operator write rights with
   `loom-cli whoami`.
+- Connection order: loom-mcp first (loopback, or Tailscale Serve when away), loom-cli second.
 
 ## 0.5.0 - 2026-11-28
 
