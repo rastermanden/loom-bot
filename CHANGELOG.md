@@ -6,6 +6,8 @@ pilot-template-update skill reads this file to tell you what is new.
 ## 0.6.1 - 2026-11-28
 
 - Added pilot-review: optional two-model PR review (Jev picks reviewers when set up), run as read-only Loom sessions with one merged report; offered when a ship session PR is ready; AFK counts it as independent verify only when both verdicts are merge with no open blockers.
+- Added pilot-lead: optional lead mode on the user's own Loom server (not cloud agents) that splits a goal into Loom sessions in one project, runs them with a parallel limit, chases CI and stalls via a paused weekday lead-check routine, and pings only when blocked, ready or done; never merges.
+- Onboarding explains lead mode before an On/Off card.
 - Onboarding pstack step now explains pstack and installs it on yes.
 
 ## 0.6.0 - 2026-11-28

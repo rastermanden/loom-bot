@@ -126,6 +126,13 @@ Then: "Want a backlog? I keep one list of ideas across your projects, note
 new ones right away, and suggest work to run overnight." On yes, save
 `backlog: on` and create the file as **pilot-backlog** "Where it lives" says;
 its evening and morning routines are offered in pilot-getting-started step 4.
+Then explain lead mode in two plain lines before asking: "Lead mode: give me
+a goal and I split it into several Loom sessions, run them in parallel on your
+server, fix CI and nudge stuck ones, and ping you only when something is
+blocked, ready or done. I never merge or delete anything without your pick."
+Card: **On** / **Off** (default Off). On On, save `lead mode: on` and
+`lead max parallel: 3`; its lead-check routine is created paused in
+pilot-getting-started step 4. On Off, save `lead mode: off`.
 
 ## 10. pstack (optional)
 pstack is Lauren Tan's (poteto's) set of coding principles and skills for

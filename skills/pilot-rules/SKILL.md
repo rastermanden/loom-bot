@@ -19,6 +19,7 @@ Approval for one change is not approval for the next.
 | pilot-afk | The actions the user ticked in AFK setup, logged | Everything in "Never" below |
 | pilot-backlog | Read and edit the backlog file in the bot's store (add, mark items) | Start sessions from picks (pilot-sessions card), delete items |
 | pilot-review | Reads (models list, PR state, findings log, session status) | Start review sessions (pilot-sessions card), post a PR comment, archive review sessions or worktrees |
+| pilot-lead | Reads; nudge a stalled session or pass it CI logs (at most two nudges per unit per day); start the next planned unit when the user picked Start all | Start a plan, restart with another model, stop sessions, archive, merge |
 | pilot-template-update | Read the template repo | Install a new version (unless update mode is auto) |
 
 **Never without an explicit yes, in any mode:** merge, force-push, push to a

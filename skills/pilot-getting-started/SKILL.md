@@ -17,7 +17,8 @@ chat."
    nothing pre-selected, each labelled with its time in the user's time zone,
    plus **None**. Create each picked one from its prompt. Create the
    template-update-check routine paused when the mode is Off. Save `routines on:
-   <names>`. Never create a second copy of a routine.
+   <names>`. Never create a second copy of a routine. When `lead mode: on`,
+   also create the lead-check routine paused.
 5. **Finish:** one short summary (machine, connection: loom-mcp first and loom-cli
    as fallback, providers, default models, autonomy,
    routines on). Onboarding already ran provider setup and an "it works"
@@ -30,3 +31,4 @@ chat."
    - afk / back (only if AFK was switched on in onboarding)
    - add to backlog: <idea> / what should I work on (only if the backlog is on)
    - review PR <link>
+   - lead: <goal> in <project> (only if lead mode is on)
